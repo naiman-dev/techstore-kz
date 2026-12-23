@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --bg: #faf9f5;
+  --ink: #17181b;
+  --a: #234ddd;
+  --pad: 5vw;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 16px/1.55 "Manrope Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+body.night {
+  --bg: #12151c;
+  --ink: #f4f5fe;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.22s;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 9px;
+  font: inherit;
+}
+svg {
+  vertical-align: middle;
+}
+a:hover,
+button:hover,
+[aria-current] {
+  color: var(--a);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+header,
+nav,
+.row,
+.brand,
+.cta {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 36px);
+}
+header {
+  position: relative;
+  z-index: 4;
+  padding: 20px var(--pad);
+  font-size: 14px;
+}
+nav {
+  margin: auto;
+}
+.brand {
+  font-weight: 850;
+  font-size: 21px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.brand img {
+  width: 36px;
+}
+.row {
+  flex-wrap: wrap;
+}
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  padding: 15px 24px;
+  background: var(--a);
+  color: white;
+  font-weight: 750;
+  font-size: 15px;
+}
+.cta:hover {
+  color: white;
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+section,
+footer {
+  padding: 52px var(--pad);
+}
+footer,
+.line {
+  border-top: 1px solid #8886;
+  padding-block: 25px;
+}
+.line {
+  justify-content: space-between;
+}
+footer .row {
+  margin-bottom: 24px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 22px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(36px, 5.2vw, 100px);
+}
+h2 {
+  font-size: clamp(28px, 3.7vw, 74px);
+}
+h3 {
+  font-size: 24px;
+}
+p {
+  max-width: 66ch;
+}
+small,
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+.grid,
+.split {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+  margin: 28px 0;
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5vw;
+}
+.grid > *,
+.split > * {
+  min-width: 0;
+}
+.grid img {
+  aspect-ratio: 1.4;
+  transition: 0.4s;
+}
+.grid img:hover {
+  transform: scale(0.98);
+}
+input,
+select,
+textarea {
+  border: 1px solid #8889;
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+  color: inherit;
+  background: var(--bg);
+  font: inherit;
+}
+form,
+label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+form {
+  max-width: 580px;
+  gap: 18px;
+}
+dialog {
+  background: var(--bg);
+  color: inherit;
+  border: none;
+  width: min(800px, 94vw);
+  padding: 0;
+}
+dialog article {
+  padding: 24px;
+}
+dialog img {
+  max-height: 60vh;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+dialog::backdrop {
+  background: #000b;
+}
+.close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: var(--bg);
+}
+.burger {
+  display: none;
+}
+summary {
+  cursor: pointer;
+  font-size: 1.2em;
+  padding-block: 16px;
+}
+main,
+.seen {
+  animation: appear 0.45s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.6;
+    transform: translateY(7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 1120px) {
+  nav {
+    display: none;
+  }
+  nav.open {
+    position: absolute;
+    display: grid;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    max-height: 75vh;
+    overflow: auto;
+  }
+  .burger {
+    display: block;
+  }
+  .brand {
+    margin-right: auto;
+  }
+}
+@media (max-width: 740px) {
+  header {
+    gap: 4px;
+    padding-block: 14px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 26px;
+  }
+  header button {
+    padding: 5px;
+  }
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  section {
+    padding-block: 30px;
+  }
+  .row {
+    gap: 12px;
+  }
+  header select {
+    padding: 6px;
+  }
+  header .cta {
+    display: none;
+  }
+  footer {
+    font-size: 14px;
+  }
+  .row > * {
+    max-width: 100%;
+  }
+}

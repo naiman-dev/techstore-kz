@@ -1,0 +1,153 @@
+@import "./base.css";
+body {
+  --bg: #f3f5fa;
+  --a: #1759ea;
+  --card: white;
+}
+.night {
+  --card: #202631;
+  --a: #548aff;
+}
+section {
+  padding-top: 0;
+}
+.line {
+  padding-block: 14px;
+}
+.search {
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
+.search input {
+  flex: 1;
+  border-radius: 8px 0 0 8px;
+}
+.search button {
+  background: #1759ea;
+  color: white;
+  border-radius: 0 8px 8px 0;
+  padding-inline: 20px;
+}
+.banner {
+  background:
+    linear-gradient(90deg, #09132b 10%, #07142be6 35%, #05246b12 83%),
+    url(/hero.webp) center 54% / cover;
+  color: white;
+  padding: 4vw;
+  border-radius: 16px;
+}
+.banner small,
+.banner span {
+  color: #a8fd47;
+}
+.banner h1 {
+  margin: 18px 0;
+}
+.banner .cta {
+  background: #adfa45;
+  color: #101827;
+}
+h2 {
+  margin: 38px 0 15px;
+  font-size: 32px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+}
+.categories a,
+article {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+}
+.categories img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+}
+.categories a {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+.grid img {
+  object-fit: contain;
+  background: white;
+  max-height: 340px;
+  margin-bottom: 16px;
+}
+.grid .row {
+  gap: 3px;
+  margin-top: 14px;
+}
+.grid h3 {
+  margin: 10px 0;
+}
+.cta {
+  border-radius: 7px;
+  padding: 13px 18px;
+  background: #164ed6;
+}
+strong {
+  font-size: 23px;
+}
+button[aria-pressed="true"] {
+  color: var(--a);
+  background: #8882;
+}
+header svg {
+  width: 21px;
+}
+.split {
+  align-items: start;
+}
+.split h1 {
+  font-size: 38px;
+}
+@media (max-width: 740px) {
+  .categories {
+    grid-template-columns: 1fr 1fr;
+  }
+  .banner {
+    padding: 30px 18px;
+    background-position: 60% center;
+  }
+  .banner p {
+    font-size: 14px;
+  }
+  header .brand img {
+    display: none;
+  }
+  header {
+    gap: 8px;
+  }
+  header svg {
+    width: 17px;
+  }
+  .line small {
+    font-size: 10px;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  .line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 740px) {
+  .banner {
+    background-image:
+      linear-gradient(90deg, #09132bf0, #07142b55), url(/phone.webp);
+  }
+}
